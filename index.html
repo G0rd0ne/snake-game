@@ -105,7 +105,7 @@
         let nextDirection = { x: 0, y: 0 };
         let score = 0;
         let gameLoop = null;
-        let gameSpeed = 100;
+        let gameSpeed = 300;
         let isGameRunning = false;
 
         function initGame() {
@@ -227,12 +227,10 @@
                 score += 10;
                 scoreElement.textContent = score;
                 placeFood();
-                // Увеличиваем скорость каждые 50 очков
-                if (score % 50 === 0 && gameSpeed > 50) {
-                    clearInterval(gameLoop);
-                    gameSpeed -= 5;
-                    gameLoop = setInterval(gameStep, gameSpeed);
-                }
+                // Увеличиваем скорость на 10% при каждом поедании
+                gameSpeed = Math.max(50, gameSpeed * 0.9);
+                clearInterval(gameLoop);
+                gameLoop = setInterval(gameStep, gameSpeed);
             } else {
                 snake.pop();
             }
@@ -257,7 +255,7 @@
             }
             initGame();
             isGameRunning = true;
-            gameSpeed = 100;
+            gameSpeed = 300;
             gameLoop = setInterval(gameStep, gameSpeed);
             draw();
         }
